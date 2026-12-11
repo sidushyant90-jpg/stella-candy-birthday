@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#190d27">
+<title>Happy Birthday, Candy!</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;700;800&display=swap');
+:root{--pink:#ff9bc7;--rose:#f05b9b;--gold:#ffd98a;--cream:#fff4e9;--night:#170d25}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 10%,#57305d 0,#251432 42%,#100a1b 100%);color:var(--cream);font-family:Nunito,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+button{font:inherit}
+#sparkles,.floaties{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.spark{position:absolute;width:4px;height:4px;background:#fff2bd;border-radius:50%;box-shadow:0 0 12px 3px #ffd98a;animation:twinkle 2.4s infinite alternate}
+@keyframes twinkle{from{opacity:.2;transform:scale(.6)}to{opacity:1;transform:scale(1.5)}}
+.floaty{position:absolute;bottom:-50px;color:#ff9bc7;opacity:.7;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+main{position:relative;z-index:1;max-width:900px;margin:auto;padding:28px 18px 54px;min-height:100vh;display:flex;align-items:center}
+.slide{display:none;width:100%;animation:appear .8s ease both}
+.slide.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-size:.75rem;font-weight:800}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:.5em 0}
+h1{font-size:clamp(2.7rem,8vw,5.4rem);color:#fff1dc;text-shadow:0 0 28px #ff9bc766}
+h2{font-size:clamp(2rem,6vw,3.3rem);color:#ffe4ee}
+p{line-height:1.8}
+.center{text-align:center}
+.panel{background:linear-gradient(145deg,#ffffff14,#ffffff08);border:1px solid #ffd98a55;border-radius:28px;padding:clamp(22px,5vw,42px);box-shadow:0 22px 80px #0006, inset 0 1px #ffffff22;backdrop-filter:blur(8px)}
+.btn{border:0;border-radius:999px;padding:14px 25px;background:linear-gradient(100deg,#ff9bc7,#ffd98a);color:#32132b;font-weight:900;cursor:pointer;box-shadow:0 8px 28px #ff83b755;transition:transform .2s}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+.small-note{font-size:.86rem;color:#f8dce8;opacity:.85}
+.cake-scene{height:clamp(250px,42vw,390px);display:flex;align-items:center;justify-content:center;position:relative;margin:8px auto 12px;max-width:620px}
+.cake-art{width:100%;height:100%;object-fit:contain;border-radius:24px;filter:drop-shadow(0 18px 28px #ffb34b55);animation:cakeGlow 2.8s ease-in-out infinite alternate}
+@keyframes cakeGlow{to{filter:drop-shadow(0 18px 42px #ff75b855) brightness(1.08)}}
+.candle{display:none}
+.flame{position:absolute;left:50%;top:-27px;transform:translateX(-50%);width:19px;height:28px;border-radius:50% 50% 50% 50%;background:radial-gradient(ellipse at 50% 70%,#fff9b8 0 18%,#ffb52f 42%,#ff6c35 72%,transparent 74%);filter:drop-shadow(0 0 12px #ffc34d);animation:flicker .16s infinite alternate}
+@keyframes flicker{to{transform:translateX(-50%) rotate(7deg) scale(.88)}}
+.flame.out{opacity:0;transform:translateX(-50%) scale(.1);transition:.35s}
+.smoke{position:absolute;top:-45px;left:50%;width:15px;height:36px;border-radius:50%;border-left:3px solid #ffffff77;filter:blur(2px);opacity:0}
+.smoke.show{opacity:1;animation:smoke 1.5s ease-out forwards}
+@keyframes smoke{to{transform:translate(-12px,-42px) scale(1.6);opacity:0}}
+.photo{width:100%;max-height:620px;object-fit:cover;border-radius:22px;border:2px solid #ffd98a99;box-shadow:0 18px 55px #0008}
+.photo-caption{color:var(--gold);font-family:"DM Serif Display",Georgia,serif;font-size:1.4rem;margin-top:12px}
+.message{white-space:pre-line;text-align:left;font-size:1rem;line-height:1.95;color:#fff4f5}
+.message-card{max-height:62vh;overflow:auto;padding:22px 24px;background:#160d25a8;border:1px solid #ffb8d655;border-radius:20px;scrollbar-color:#f18bb5 #24132d}
+.signature{font-family:"DM Serif Display",Georgia,serif;color:var(--gold);font-size:1.6rem;margin-top:22px}
+.nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
+.footer{font-size:.78rem;color:#f3cbdc;opacity:.75;margin-top:18px}
+@media(max-width:560px){main{padding:18px 12px 36px}.cake-scene{height:270px}.message-card{max-height:58vh;padding:17px}.message{font-size:.93rem}}
+</style>
+</head>
+<body>
+<div id="sparkles"></div><div class="floaties" id="floaties"></div>
+<main>
+<section class="slide active center" id="slide1">
+ <div class="panel">
+  <div class="eyebrow">A little birthday magic from Stella</div>
+  <h1>Happy Birthday,<br><span style="color:var(--pink)">Candy!</span></h1>
+  <p>Make a wish, Candy. This little surprise is made just for you.</p>
+  <div class="cake-scene" aria-label="A glossy strawberry and cream birthday cake with glowing candles">
+   <img class="cake-art" src="assets/birthday-cake.png" alt="A beautiful shiny strawberry birthday cake with candles">
+  </div>
+  <p id="candleHint" class="small-note">Tap below to make a wish and start the birthday song ✨</p>
+  <button class="btn" id="blowBtn">Make a wish ✨</button>
+  <div class="footer">Your birthday song will keep playing through the surprise.</div>
+ </div>
+</section>
+
+<section class="slide center" id="slide2">
+ <div class="panel">
+  <div class="eyebrow">A memory made brighter together</div>
+  <h2>Stella &amp; Candy</h2>
+  <img class="photo" src="assets/stella-candy.jpg" alt="Stella and Candy celebrating together">
+  <div class="photo-caption">Happy Birthday, Candy Bro!</div>
+  <p>May your day be filled with blessings, laughter, love and beautiful memories.</p>
+  <div class="nav"><button class="btn" data-go="1">Back</button><button class="btn" data-go="3">Read Stella's message</button></div>
+ </div>
+</section>
+
+<section class="slide" id="slide3">
+ <div class="panel">
+  <div class="center">
+   <div class="eyebrow">A heartfelt note</div>
+   <h2>From Stella, with love</h2>
+  </div>
+  <div class="message-card"><div class="message">ᨳଓ 𝑯𝒂𝒑𝒑𝒚 𝒃𝒊𝒓𝒕𝒉𝒅𝒂𝒚 𝒕𝒐 𝒚𝒐𝒖, 𝒄𝒂𝒏𝒅𝒚 𝒃𝒓𝒐!♡ 𝑲𝒂𝒏𝒉𝒂 𝒋𝒊 𝒂𝒂𝒑𝒌𝒐 𝒉𝒂𝒎𝒆𝒔𝒉𝒂 𝒌𝒉𝒖𝒔𝒉 𝒓𝒂𝒌𝒉𝒆, 𝒉𝒆𝒂𝒍𝒕𝒉𝒚 𝒂𝒏𝒅 𝒔𝒂𝒇𝒆 𝒓𝒂𝒌𝒉𝒆. 𝑨𝒂𝒑𝒌𝒊 𝒂𝒏𝒅 𝒋𝒊𝒋𝒖 𝒌𝒊 𝒋𝒐𝒅𝒊 𝒉𝒂𝒎𝒆𝒔𝒉𝒂 𝒌𝒉𝒖𝒔𝒉 𝒂𝒖𝒓 𝑲𝒂𝒏𝒉𝒂 𝒋𝒊 𝒔𝒆 𝒃𝒍𝒆𝒔𝒔𝒆𝒅 𝒓𝒂𝒉𝒆! ♡
+
+𝑰𝒌 𝒎𝒂𝒊 𝒂𝒂𝒑𝒌𝒐 𝒃𝒂𝒔𝒔 1 𝒚𝒆𝒂𝒓 𝒔𝒆 𝒋𝒂𝒂𝒏𝒕𝒊, 𝒃𝒖𝒕 𝒎𝒆𝒓𝒆 𝒍𝒊𝒚𝒆 𝒂𝒂𝒑 𝒂𝒏𝒅 𝑻𝑭𝑪 𝒌𝒆 𝒔𝒂𝒂𝒓𝒆 𝒋𝒊𝒕𝒏𝒆 𝒎𝒆𝒓𝒆 𝒇𝒓𝒊𝒆𝒏𝒅𝒔 𝒃𝒂𝒏𝒆 𝒉𝒂𝒊, 𝒔𝒂𝒃 𝒑𝒓𝒆𝒄𝒊𝒐𝒖𝒔 𝒉𝒐. 𝑺𝒂𝒃 𝒎𝒆𝒓𝒆 𝒅𝒊𝒍 𝒌𝒆 𝒕𝒖𝒌𝒅𝒆 𝒉𝒐, 𝒄𝒉𝒐𝒕𝒆 𝒄𝒉𝒐𝒕𝒆! 🤧 𝒁𝒚𝒂𝒅𝒂 𝒃𝒂𝒅𝒆 𝒏𝒂𝒉𝒊! 👀
+
+𝑻𝒉𝒊𝒔 𝒊𝒔 𝒚𝒐𝒖𝒓 𝒔𝒆𝒄𝒐𝒏𝒅 𝒃𝒊𝒓𝒕𝒉𝒅𝒂𝒚 𝒘𝒆 𝒂𝒓𝒆 𝒄𝒆𝒍𝒆𝒃𝒓𝒂𝒕𝒊𝒏𝒈 𝒕𝒐𝒈𝒆𝒕𝒉𝒆𝒓, 𝒂𝒏𝒅 𝑰 𝒘𝒊𝒔𝒉 𝒂𝒂𝒈𝒆 𝒂𝒖𝒓 30 𝒃𝒊𝒓𝒕𝒉𝒅𝒂𝒚 𝒔𝒂𝒕𝒉 𝒎𝒂𝒊 𝒎𝒂𝒏𝒂𝒚𝒆 𝒂𝒂𝒑𝒌𝒆! ♡
+
+𝑲𝒆𝒉𝒏𝒆 𝒌𝒐 𝒃𝒐𝒉𝒐𝒕 𝒌𝒖𝒄𝒉 𝒉𝒂𝒊, 𝒑𝒂𝒓 𝒘𝒐𝒓𝒅𝒔 𝒎𝒂𝒊 𝒗𝒐 𝒍𝒊𝒌𝒉 𝒏𝒉𝒊 𝒑𝒂𝒂𝒖𝒏𝒈𝒊. 𝑩𝒂𝒂𝒌𝒊 𝒂𝒂𝒑𝒌𝒐 𝒑𝒂𝒕𝒂, 𝒎𝒆𝒓𝒂 𝒅𝒊𝒍 𝒂𝒂𝒑𝒌𝒆 𝒍𝒊𝒚𝒆 𝒅𝒉𝒂𝒅𝒂𝒌𝒕𝒂 𝒉𝒂𝒊! ♡
+
+ᨳଓ 𝑨𝒏𝒅 𝒚𝒐𝒖 𝒌𝒏𝒐𝒘 𝒘𝒉𝒂𝒕, 𝒊𝒕'𝒔 𝒏𝒐𝒕 𝒂𝒃𝒐𝒖𝒕 𝒉𝒐𝒘 𝒍𝒐𝒏𝒈 𝒘𝒆'𝒗𝒆 𝒌𝒏𝒐𝒘𝒏 𝒆𝒂𝒄𝒉 𝒐𝒕𝒉𝒆𝒓, 𝒊𝒕'𝒔 𝒂𝒃𝒐𝒖𝒕 𝒉𝒐𝒘 𝒔𝒑𝒆𝒄𝒊𝒂𝒍 𝒚𝒐𝒖'𝒗𝒆 𝒎𝒂𝒅𝒆 𝒕𝒉𝒊𝒔 𝒍𝒊𝒕𝒕𝒍𝒆 𝒃𝒐𝒏𝒅 𝒇𝒆𝒆𝒍. 𝑰 𝒎𝒂𝒚 𝒏𝒐𝒕 𝒔𝒂𝒚 𝒊𝒕 𝒆𝒗𝒆𝒓𝒚 𝒅𝒂𝒚, 𝒃𝒖𝒕 𝑰 𝒈𝒆𝒏𝒖𝒊𝒏𝒆𝒍𝒚 𝒗𝒂𝒍𝒖𝒆 𝒚𝒐𝒖 𝒂𝒏𝒅 𝒐𝒖𝒓 𝒇𝒓𝒊𝒆𝒏𝒅𝒔𝒉𝒊𝒑 𝒂 𝒍𝒐𝒕. ♡
+
+𝑻𝒉𝒂𝒏𝒌 𝒚𝒐𝒖 𝒇𝒐𝒓 𝒃𝒆𝒊𝒏𝒈 𝒔𝒖𝒄𝒉 𝒂 𝒔𝒘𝒆𝒆𝒕 𝒑𝒂𝒓𝒕 𝒐𝒇 𝒎𝒚 𝒍𝒊𝒇𝒆, 𝒇𝒐𝒓 𝒂𝒍𝒍 𝒕𝒉𝒆 𝒍𝒂𝒖𝒈𝒉𝒕𝒆𝒓, 𝒔𝒊𝒍𝒍𝒚 𝒎𝒐𝒎𝒆𝒏𝒕𝒔, 𝒂𝒏𝒅 𝒍𝒊𝒕𝒕𝒍𝒆 𝒎𝒆𝒎𝒐𝒓𝒊𝒆𝒔 𝒕𝒉𝒂𝒕 𝒎𝒂𝒌𝒆 𝒕𝒉𝒊𝒔 𝒃𝒐𝒏𝒅 𝒔𝒐 𝒑𝒓𝒆𝒄𝒊𝒐𝒖𝒔. 𝑰 𝒉𝒐𝒑𝒆 𝒘𝒆 𝒏𝒆𝒗𝒆𝒓 𝒍𝒐𝒔𝒆 𝒕𝒉𝒊𝒔 𝒄𝒐𝒏𝒏𝒆𝒄𝒕𝒊𝒐𝒏, 𝒏𝒐 𝒎𝒂𝒕𝒕𝒆𝒓 𝒉𝒐𝒘 𝒎𝒖𝒄𝒉 𝒕𝒊𝒎𝒆 𝒑𝒂𝒔𝒔𝒆𝒔 𝒐𝒓 𝒉𝒐𝒘 𝒇𝒂𝒓 𝒍𝒊𝒇𝒆 𝒕𝒂𝒌𝒆𝒔 𝒖𝒔. ♡
+
+𝑰 𝒘𝒊𝒔𝒉 𝒚𝒐𝒖 𝒂𝒍𝒍 𝒕𝒉𝒆 𝒍𝒐𝒗𝒆, 𝒑𝒆𝒂𝒄𝒆, 𝒂𝒏𝒅 𝒉𝒂𝒑𝒑𝒊𝒏𝒆𝒔𝒔 𝒚𝒐𝒖 𝒅𝒆𝒔𝒆𝒓𝒗𝒆. 𝑨𝒏𝒅 𝒑𝒍𝒆𝒂𝒔𝒆 𝒏𝒆𝒗𝒆𝒓 𝒇𝒐𝒓𝒈𝒆𝒕 𝒕𝒉𝒂𝒕 𝒚𝒐𝒖'𝒓𝒆 𝒐𝒏𝒆 𝒐𝒇 𝒕𝒉𝒐𝒔𝒆 𝒇𝒓𝒊𝒆𝒏𝒅𝒔 𝑰'𝒍𝒍 𝒂𝒍𝒘𝒂𝒚𝒔 𝒃𝒆 𝒈𝒍𝒂𝒅 𝑰 𝒎𝒆𝒕. 𝑺𝒐 𝒉𝒆𝒓𝒆'𝒔 𝒕𝒐 𝒎𝒂𝒏𝒚 𝒎𝒐𝒓𝒆 𝒃𝒊𝒓𝒕𝒉𝒅𝒂𝒚𝒔, 𝒎𝒐𝒓𝒆 𝒍𝒂𝒖𝒈𝒉𝒕𝒆𝒓, 𝒂𝒏𝒅 𝒎𝒐𝒓𝒆 𝒃𝒆𝒂𝒖𝒕𝒊𝒇𝒖𝒍 𝒎𝒆𝒎𝒐𝒓𝒊𝒆𝒔 𝒕𝒐𝒈𝒆𝒕𝒉𝒆𝒓! 🥹❤️
+
+𝑯𝒂𝒑𝒑𝒚 𝒃𝒊𝒓𝒕𝒉𝒅𝒂𝒚 𝒐𝒏𝒄𝒆 𝒂𝒈𝒂𝒊𝒏! 𝑴𝒂𝒚 𝑲𝒂𝒏𝒉𝒂 𝒋𝒊 𝒃𝒍𝒆𝒔𝒔 𝒚𝒐𝒖 𝒔𝒐 𝒎𝒖𝒄𝒉 𝒌𝒊 𝒂𝒂𝒑𝒌𝒊 𝒍𝒊𝒇𝒆 𝒎𝒂𝒊 𝒃𝒂𝒔𝒔 𝒌𝒉𝒖𝒔𝒉𝒊 𝒃𝒂𝒏𝒊 𝒓𝒂𝒉𝒆. 𝑨𝒂𝒑 𝒉𝒂𝒎𝒆𝒔𝒉𝒂 𝒉𝒂𝒔𝒕𝒆 𝒎𝒖𝒔𝒌𝒖𝒓𝒂𝒕𝒆 𝒓𝒂𝒉𝒐, 𝒂𝒏𝒅 𝒉𝒂𝒂, 𝒂𝒂𝒑 𝒉𝒂𝒎𝒆𝒔𝒉𝒂 𝒉𝒂𝒔𝒕𝒆 𝒓𝒆𝒉𝒏𝒂. 𝒀𝒐𝒖 𝒅𝒐𝒏'𝒕 𝒍𝒐𝒐𝒌 𝒃𝒂𝒅, 𝒃𝒖𝒕 𝒚𝒐𝒖 𝒍𝒐𝒐𝒌 𝒃𝒆𝒔𝒕 𝒘𝒉𝒆𝒏 𝒚𝒐𝒖 𝒔𝒎𝒊𝒍𝒆! ♡
+
+𝑬𝒏𝒋𝒐𝒚 𝒚𝒐𝒖𝒓 𝒅𝒂𝒚, 𝒔𝒘𝒆𝒆𝒕𝒊𝒆! 🥰
+
+#𝑪𝑨𝑵𝑰𝑲𝑲</div></div>
+  <div class="center signature">With love, Stella ♡</div>
+  <div class="nav"><button class="btn" data-go="2">Back to our photo</button><button class="btn" id="againBtn">See the surprise again</button></div>
+ </div>
+</section>
+</main>
+<script>
+// Twinkling stars and gently floating hearts.
+const stars=document.getElementById('sparkles');
+for(let i=0;i<65;i++){const s=document.createElement('i');s.className='spark';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';stars.appendChild(s)}
+const floaties=document.getElementById('floaties');
+for(let i=0;i<18;i++){const f=document.createElement('span');f.className='floaty';f.textContent=['♡','♥','✦','✧'][i%4];f.style.left=Math.random()*100+'%';f.style.fontSize=(14+Math.random()*20)+'px';f.style.animationDuration=(10+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';floaties.appendChild(f)}
+let current=1;
+function showSlide(n){document.querySelectorAll('.slide').forEach(s=>s.classList.remove('active'));document.getElementById('slide'+n).classList.add('active');current=n;window.scrollTo({top:0,behavior:'smooth'});if(n===3){document.querySelector('.message-card').scrollTop=0}}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showSlide(Number(b.dataset.go))));
+document.getElementById('againBtn').addEventListener('click',()=>showSlide(1));
+
+// // The familiar Happy Birthday to You melody, synthesized in-browser.
+// Browsers block sound before a user gesture, so it begins on the first tap.
+let audioCtx=null, musicStarted=false, musicTimer=null;
+function startBirthdayMusic(){
+ if(musicStarted)return;
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)return;
+ audioCtx=new AC();musicStarted=true;
+ const master=audioCtx.createGain();master.gain.value=0.22;master.connect(audioCtx.destination);
+ // Notes and beat lengths for the traditional Happy Birthday melody.
+ const q=0.34, h=q*1.5, w=q*2;
+ const song=[['G4',q],['G4',q],['A4',h],['G4',h],['C5',h],['B4',w],
+ ['G4',q],['G4',q],['A4',h],['G4',h],['D5',h],['C5',w],
+ ['G4',q],['G4',q],['G5',h],['E5',h],['C5',h],['B4',h],['A4',w],
+ ['F5',q],['F5',q],['E5',h],['C5',h],['D5',h],['C5',w]];
+ const freq={G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
+ function playLoop(){
+  if(!audioCtx)return;
+  let t=audioCtx.currentTime+0.08;
+  for(const [note,dur] of song){
+   const osc=audioCtx.createOscillator(), tone=audioCtx.createGain();
+   osc.type='triangle';osc.frequency.value=freq[note];
+   tone.gain.setValueAtTime(0.0001,t);
+   tone.gain.exponentialRampToValueAtTime(0.85,t+0.025);
+   tone.gain.setValueAtTime(0.85,t+dur*0.68);
+   tone.gain.exponentialRampToValueAtTime(0.0001,t+dur*0.94);
+   osc.connect(tone);tone.connect(master);osc.start(t);osc.stop(t+dur);
+   t+=dur;
+  }
+  musicTimer=setTimeout(playLoop,Math.max(0,(t-audioCtx.currentTime)*1000));
+ }
+ playLoop();
+}
+document.getElementById('blowBtn').addEventListener('click',()=>{
+ startBirthdayMusic();
+ document.getElementById('candleHint').textContent='Your birthday song is playing! Your wish is on its way… ✨';
+ document.getElementById('blowBtn').textContent='Continue the surprise';
+ document.getElementById('blowBtn').onclick=()=>showSlide(2);
+ setTimeout(()=>{document.getElementById('candleHint').textContent='May all your wishes come true, Candy!';},900);
+});
+</script>
+</body>
+</html>
